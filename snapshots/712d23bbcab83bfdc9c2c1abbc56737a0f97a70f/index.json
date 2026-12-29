@@ -1,0 +1,26 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "description": "Guide users through identifying single-cell library structures, authoring and validating precellar seqspec YAML files, generating runnable precellar preprocessing scripts with trial runs, and diagnosing QC reports.",
+      "digest": "sha256:a50c455030e854d164b5f9f32f16f5a965edbca1ef81a95961e4c0be808a1faf",
+      "name": "precellar-usage",
+      "type": "archive",
+      "url": "../../.well-known/agent-skills/blobs/a50c455030e854d164b5f9f32f16f5a965edbca1ef81a95961e4c0be808a1faf.tar.gz"
+    },
+    {
+      "description": "Improve academic paper writing quality for computational biology papers with clear section structure, paragraph flow, and reviewer-facing presentation. Use when drafting or revising Abstract, Introduction, Results, Methods, Experiments, or Conclusion; polishing figures/tables; checking claim-support alignment; or performing self-review before submission.",
+      "digest": "sha256:b30dd1e12f5034c71997297568f221f1ce39600f33013183102455861e5f1e31",
+      "name": "research-paper-writing",
+      "type": "archive",
+      "url": "../../.well-known/agent-skills/blobs/b30dd1e12f5034c71997297568f221f1ce39600f33013183102455861e5f1e31.tar.gz"
+    },
+    {
+      "description": "Find, try, install, update or remove Agent Skills when a user asks about available skills or wants to manage them. Use the directory bundled with this entry.",
+      "digest": "sha256:ec9bb181a1074b60992c1200a0e32de0c5677890d2946b20c375545b866b64a6",
+      "name": "skm",
+      "type": "archive",
+      "url": "../../.well-known/agent-skills/blobs/ec9bb181a1074b60992c1200a0e32de0c5677890d2946b20c375545b866b64a6.tar.gz"
+    }
+  ]
+}
