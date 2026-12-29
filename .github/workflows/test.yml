@@ -13,5 +13,5 @@ jobs:
       - run: uv run --frozen python -m unittest discover -s tests
       - run: npm ci --ignore-scripts
       - run: node tests/interop.mjs
-      - run: npx playwright install --with-deps chromium
-      - run: npm test
+      - name: Test with Chrome from the Ubuntu runner image
+        run: CHROME_BIN="$(command -v google-chrome)" npm test

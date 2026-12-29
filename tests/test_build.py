@@ -1,6 +1,7 @@
 import json
 import os
 import shutil
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -11,6 +12,35 @@ from skills_site.build import build
 
 
 class Build(unittest.TestCase):
+    def test_git_source_includes_upstream_license(self):
+        from unittest.mock import patch
+
+        from skills_site.sources import sources
+
+        def fetch(args, **kwargs):
+            if "checkout" in args:
+                repo = Path(kwargs["cwd"])
+                shutil.copytree(SAMPLE / "hello", repo / "skills/hello")
+                if "LICENSE" in str(args):
+                    (repo / "LICENSE").write_text("upstream license")
+            return subprocess.CompletedProcess(args, 0, stdout=b"LICENSE\0")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            entry = {
+                "source": "https://example.org/hello.git",
+                "ref": "a" * 40,
+                "path": "skills/hello",
+            }
+            (root / "plugins.json").write_text(
+                json.dumps({"version": "1", "skills": {"hello": entry}})
+            )
+            with patch("skills_site.sources.subprocess.run", side_effect=fetch):
+                for directory, _ in sources(root):
+                    self.assertEqual(
+                        (directory / "LICENSE").read_text(), "upstream license"
+                    )
+
     def setUp(self):
         d = tempfile.TemporaryDirectory()
         self.addCleanup(d.cleanup)

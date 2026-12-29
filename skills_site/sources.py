@@ -76,7 +76,7 @@ def sources(root):
         with TemporaryDirectory() as d:
 
             def git(*args):
-                subprocess.run(
+                return subprocess.run(
                     [
                         "git",
                         "-c",
@@ -93,14 +93,29 @@ def sources(root):
                     },
                     check=True,
                     timeout=100,
+                    stdout=subprocess.PIPE,
                 )
 
             git("init", "-q")
             git("fetch", "--no-tags", "--depth=1", url, ref)
-            git("checkout", ref, "--", f":(literal){path}")
+            license_file = git("ls-tree", "--name-only", ref, "--", "LICENSE").stdout
+            git(
+                "checkout",
+                ref,
+                "--",
+                f":(literal){path}",
+                *(["LICENSE"] if license_file else []),
+            )
             directory = Path(d) / path
             require(
                 directory.resolve().is_relative_to(Path(d).resolve()),
                 f"{key}: outside repository",
             )
+            notice = Path(d) / "LICENSE"
+            if license_file and not (directory / "LICENSE").exists():
+                require(
+                    not notice.is_symlink() and notice.is_file(),
+                    "invalid upstream LICENSE",
+                )
+                notice.rename(directory / "LICENSE")
             yield directory, f"{url}@{ref}/{path}"
