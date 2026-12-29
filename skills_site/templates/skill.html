@@ -1,0 +1,9 @@
+<a class="back" href="{{ base }}">← All skills</a><h1>{{ row.name }}</h1><p>{{ row.description }}</p>
+{% if detail and detail.example %}<h2>Try asking</h2><blockquote>{{ detail.example }}</blockquote>{% endif %}
+<h2>Install in your project</h2>
+{% for label,command in commands.items() %}<div class="install"><code>{{ command }}</code><button type="button" aria-label="Copy {{ label }} command">Copy</button></div>{% endfor %}
+<p class="small">Choose your agent when prompted. Review the instructions before using a new skill.</p>
+{% if detail %}<h2>Instructions</h2><pre>{{ detail.body }}</pre>
+<details><summary>Files ({{ detail.files|length }})</summary><ul>{% for file in detail.files %}<li><code>{{ file }}</code></li>{% endfor %}</ul></details>
+<p class="small">Source: {{ detail.origin }}{% if detail.license %} · License: {{ detail.license }}{% endif %}</p>{% endif %}
+<p><a href="{{ download }}" download>Download {{ row.type }} ↓</a></p><code class="small">{{ row.digest }}</code>

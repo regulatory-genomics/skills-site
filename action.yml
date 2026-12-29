@@ -1,0 +1,39 @@
+name: Agent skills site
+description: Build a directory from skill folders or render a discovery URL
+inputs:
+  source:
+    description: Path to a skill collection
+  index:
+    description: Existing discovery URL or file
+  output:
+    description: Empty output directory
+    default: dist
+  base-url:
+    description: Public URL with any project prefix
+    required: true
+  skm:
+    description: Include skm install commands
+    default: 'false'
+runs:
+  using: composite
+  steps:
+    - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e
+    - shell: bash
+      env:
+        SKILL_SOURCE: ${{ inputs.source }}
+        SKILL_INDEX: ${{ inputs.index }}
+        DEST: ${{ inputs.output }}
+        BASE: ${{ inputs.base-url }}
+        WITH_SKM: ${{ inputs.skm }}
+      run: |
+        set -euo pipefail
+        if [[ -n "$SKILL_SOURCE" && -z "$SKILL_INDEX" ]]; then
+          args=(build --source "$SKILL_SOURCE")
+        elif [[ -n "$SKILL_INDEX" && -z "$SKILL_SOURCE" ]]; then
+          args=(render --index "$SKILL_INDEX")
+        else
+          echo 'Provide exactly one of source or index' >&2
+          exit 2
+        fi
+        if [[ "$WITH_SKM" = true ]]; then args+=(--skm); fi
+        PYTHONPATH="$GITHUB_ACTION_PATH" uv run --frozen --project "$GITHUB_ACTION_PATH" python -P -m skills_site "${args[@]}" --out "$DEST" --base-url "$BASE"

@@ -1,0 +1,10 @@
+# Add the step to the build job, then deploy the uploaded artifact with actions/deploy-pages.
+steps:
+  - uses: regulatory-genomics/skills-site@v1
+    with:
+      source: .
+      base-url: https://example.org/lab/
+  - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
+    with:
+      path: dist
+      include-hidden-files: true

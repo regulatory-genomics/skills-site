@@ -1,0 +1,1 @@
+{"private":true,"scripts":{"test":"playwright test tests/site.spec.mjs"},"devDependencies":{"@playwright/test":"1.56.1","skills":"1.13.0"}}

@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if row %}{{ row.name }} · {% endif %}Agentic Skills</title>
+<link rel="stylesheet" href="{{ base }}assets/site.css"><script defer src="{{ base }}assets/search.js"></script></head>
+<body><header><a class="brand" href="{{ base }}"><span class="mark" aria-hidden="true">✳</span> Agentic Skills</a><a href="{{ source }}.well-known/agent-skills/index.json">Index ↗</a></header>
+<main>{% if row %}{% include 'skill.html' %}{% else %}
+<section class="hero"><p class="label">SKILL DIRECTORY</p><h1>What are you working on?</h1>
+<p>Find reusable instructions for OpenCode, Claude Code and Codex.</p>
+<label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" aria-label="Search skills" placeholder="Search by skill or task…"><kbd>/</kbd></label></section>
+<h2>All skills <span class="count" aria-live="polite">{{ rows|length }}</span></h2>
+<div class="directory">{% for skill in rows %}<a class="entry" href="{{ base }}skills/{{ skill.name }}/"><div><strong>{{ skill.name }}</strong><p>{{ skill.description }}</p></div><span aria-hidden="true">↗</span></a>{% endfor %}</div>
+<p id="empty" hidden>No matches. Try a shorter phrase or clear the search.</p>
+{% endif %}</main><footer>Agentic Skills <a href="{{ source }}">{{ source }}</a></footer></body></html>

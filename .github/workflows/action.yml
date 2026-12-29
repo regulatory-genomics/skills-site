@@ -1,0 +1,18 @@
+name: Action
+on: [push, pull_request]
+permissions: {contents: read}
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: ./
+        with:
+          source: tests/fixtures
+          base-url: https://example.org/lab/
+      - uses: ./
+        with:
+          index: dist/.well-known/agent-skills/index.json
+          output: preview
+          base-url: https://example.org/lab/
+      - run: test -s preview/skills/hello/index.html
